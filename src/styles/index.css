@@ -1565,7 +1565,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 
 /* ── Cross-site nav (tools / stories sites) ──
    The inner-page header pill (.header-nav-link) and the phone pill row (.mobile-nav), repeated
-   for Tools / Stories / Data sources / About. This site's own entry is marked aria-current. */
+   for Tools / Stories / Data access / About. This site's own entry is marked aria-current. */
 .header-nav { display: none; }
 @media (min-width: 768px) {
   .header-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }

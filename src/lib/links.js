@@ -28,6 +28,6 @@ export const SITE_NAV = [
   { key: 'tools', label: 'Tools', href: TOOLS_URL },
   { key: 'stories', label: 'Stories', href: STORIES_URL },
   { key: 'contribute', label: 'Contribute', href: SITE_URL + '/contribute/' },
-  { key: 'data', label: 'Data sources', href: DATA_URL },
+  { key: 'data', label: 'Data access', href: DATA_URL },
   { key: 'about', label: 'About', href: SITE_URL + '/about' },
 ];
