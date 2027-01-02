@@ -31,3 +31,10 @@ export const SITE_NAV = [
   { key: 'data', label: 'Data access', href: DATA_URL },
   { key: 'about', label: 'About', href: SITE_URL + '/about' },
 ];
+
+// Listed under "Tools" in the header: the atlases and the timeline, which have no menu item of their own
+export const TOOLS_SUB = [
+  { label: 'Lake Atlas', href: SITE_URL + '/lakes/' },
+  { label: 'Accessibility Atlas', href: SITE_URL + '/access/' },
+  { label: 'City Timeline', href: TIMELINE_URL },
+];

@@ -5,6 +5,8 @@ export default function FilterBubbles({ filters, selected, onSelect }) {
         <button
           key={key}
           className={`filter-bubble${selected.has(key) ? ' active' : ''}`}
+          type="button"
+          aria-pressed={selected.has(key)}
           onClick={() => onSelect(key)}
         >
           {label}

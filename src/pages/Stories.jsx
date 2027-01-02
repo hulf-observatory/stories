@@ -62,45 +62,10 @@ const CARDS = [
     link: '/ghmc-wards-census',
     description: 'Explore the Primary Census Abstract, Household Characteristics, and Housing Conditions from the 2011 Census of India.',
   },
-  {
-    themes: ['LAND USE AND LAND COVER'],
-    themeLabel: 'LAND USE & COVER',
-    title: 'Proposed Land Use 2031',
-    comingSoon: true,
-    description: 'Discover how the 2031 Master Plan envisions the city\'s future by exploring the proposed land use map, shown here as a layer over the current basemaps.',
-  },
-  {
-    themes: ['LAND USE AND LAND COVER'],
-    themeLabel: 'LAND USE & COVER',
-    title: 'Built-up Area Growth (1990–2020)',
-    comingSoon: true,
-    description: 'Tracks the spatial expansion of Hyderabad over three decades.',
-  },
-  {
-    themes: ['WATER'],
-    themeLabel: 'WATER',
-    title: 'Water Supply Timings and Inequality',
-    comingSoon: true,
-    description: 'Maps disparities in water access and timing across neighborhoods.',
-  },
-  {
-    themes: ['GOVERNANCE'],
-    themeLabel: 'GOVERNANCE',
-    title: "Changes in Hyderabad's Administrative Boundaries",
-    comingSoon: true,
-    description: 'Shows how city boundaries have shifted over time.',
-  },
-  {
-    themes: ['ECONOMIC HISTORY'],
-    themeLabel: 'ECONOMIC HISTORY',
-    title: 'Industrial Timeline of Hyderabad (1817–2010)',
-    comingSoon: true,
-    description: 'A historical overview of industrial development in the city.',
-  },
 ];
 
 const PRESENT = new Set(CARDS.flatMap((c) => c.themes));
-const FILTERS = [{ key: 'all', label: 'All Themes' }, ...ALL_FILTERS.filter((f) => PRESENT.has(f.key))];
+const FILTERS = [{ key: 'all', label: 'All themes' }, ...ALL_FILTERS.filter((f) => PRESENT.has(f.key))];
 
 export default function Stories() {
   useDocumentTitle('Stories');

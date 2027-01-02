@@ -18,8 +18,6 @@ export default function ExpandableCard({ theme, title, source, children, comingS
     <div
       className={`exp-card hover-hatch${comingSoon ? ' coming-soon' : ''}`}
       onClick={toggle}
-      role="button"
-      aria-expanded={expanded}
     >
       {theme && (
         <p className="exp-card-theme hatch-bg-text">
@@ -33,12 +31,13 @@ export default function ExpandableCard({ theme, title, source, children, comingS
       <button
         className="exp-card-toggle"
         onClick={(e) => { e.stopPropagation(); setExpanded((v) => !v); }}
-        aria-label={expanded ? 'Collapse' : 'Expand'}
+        aria-expanded={expanded}
+        aria-label={`${expanded ? 'Close' : 'Open'}: ${title}`}
       >
         <PlusMinusIcon expanded={expanded} />
       </button>
 
-      <div className={`exp-card-body${expanded ? ' expanded' : ''}`} aria-hidden={!expanded}>
+      <div className={`exp-card-body${expanded ? ' expanded' : ''}`} aria-hidden={!expanded} inert={!expanded}>
         <div className="exp-card-body-inner" onClick={(e) => e.target.tagName === 'A' && e.stopPropagation()}>
           {children}
         </div>
