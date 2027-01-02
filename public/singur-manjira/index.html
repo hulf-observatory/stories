@@ -1383,6 +1383,48 @@ function drawArticles(filter) {
   document.getElementById('art').innerHTML = html;
 }
 main();
+// ---------- chart labels never under 12 px on screen (Teja, 2 Jan 2027) ----------
+// The charts are drawn at one size and scaled to their column, so their text used to shrink with them (3 px on the
+// map on a phone). Each label keeps its drawn size where that is 12 px or more on screen, and is enlarged to 12 px
+// where it is not; lines of one label move apart by the same amount. Runs after every redraw and on resize.
+(function () {
+  const MIN = 12, busy = new WeakSet();
+  function fit(svg) {
+    if (busy.has(svg)) return;
+    const box = svg.getBoundingClientRect();
+    if (box.width < 5) return;                       // not on screen: fitted when it is drawn there
+    busy.add(svg);
+    if (svg.id === 'vchart') svg.style.overflow = 'visible';   // an enlarged axis or end label may reach past the drawing's edge
+    for (const t of svg.querySelectorAll('text')) {
+      const m = t.getScreenCTM(); if (!m || !m.a) continue;
+      if (!t.dataset.fs) {
+        t.dataset.fs = parseFloat(getComputedStyle(t).fontSize) || 12;
+        t.querySelectorAll('tspan[dy]').forEach(s => { s.dataset.dy = s.getAttribute('dy'); });
+      }
+      const fs = +t.dataset.fs, want = Math.max(fs, MIN / m.a), k = want / fs;
+      t.style.fontSize = want.toFixed(2) + 'px';
+      t.querySelectorAll('tspan[data-dy]').forEach(s => s.setAttribute('dy', (parseFloat(s.dataset.dy) * k).toFixed(1)));
+    }
+    // The map: a town name (the grey ones) gives way where an enlarged label would sit on top of another label.
+    if (svg.querySelector('image')) {
+      const shown = t => { const g = t.closest('.sat-g'); return !g || g.style.opacity !== '0'; };
+      const hit = (a, b) => a.left < b.right - 2 && b.left < a.right - 2 && a.top < b.bottom - 2 && b.top < a.bottom - 2;
+      const texts = [...svg.querySelectorAll('text')], towns = texts.filter(t => t.getAttribute('fill') === '#C9CED6');
+      towns.forEach(t => { t.style.visibility = ''; });
+      const kept = texts.filter(t => !towns.includes(t) && shown(t)).map(t => t.getBoundingClientRect());
+      for (const t of towns) {
+        const r = t.getBoundingClientRect(), out = r.right > box.right || r.left < box.left;
+        if (out || kept.some(k => hit(r, k))) t.style.visibility = 'hidden'; else kept.push(r);
+      }
+    }
+    requestAnimationFrame(() => busy.delete(svg));
+  }
+  const all = () => document.querySelectorAll('svg').forEach(s => { if (s.querySelector('text')) fit(s); });
+  new MutationObserver(recs => { const seen = new Set(); for (const r of recs) { const s = r.target.closest && r.target.closest('svg'); if (s && !seen.has(s)) { seen.add(s); fit(s); } else if (!s && r.addedNodes.length) all(); } })
+    .observe(document.body, { childList: true, subtree: true });
+  addEventListener('resize', all); addEventListener('scroll', () => requestAnimationFrame(all), { passive: true });
+  addEventListener('load', all); all();
+})();
 </script>
 </body>
 </html>
