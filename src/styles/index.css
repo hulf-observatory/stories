@@ -105,7 +105,7 @@ a {
 .terrain-probe.in-city .terrain-probe-dot { background: var(--terrain-city); }
 .terrain-probe-label {
   position: absolute; left: 9px; top: -8px; white-space: nowrap;
-  font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 11px; color: var(--text-2);
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; color: var(--text-2);
   text-shadow: 0 0 3px var(--canvas), 0 0 6px var(--canvas);
 }
 
@@ -123,7 +123,7 @@ a {
 }
 .terrain-mark-label {
   position: absolute; left: 10px; bottom: 30px; white-space: nowrap;
-  font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 11px; line-height: 1.4;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; line-height: 1.4;
   color: var(--text-2);
   text-shadow: 0 0 3px var(--canvas), 0 0 6px var(--canvas), 0 0 10px var(--canvas);
   animation: terrain-label 3.6s ease both;
@@ -321,7 +321,7 @@ a {
   padding: 4px 0;
   max-width: 42rem;
   line-height: 1.6;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
   font-weight: 400;
 }
@@ -342,7 +342,7 @@ a {
 }
 
 .footer-disclaimer-link {
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   font-family: var(--font-narrow);
@@ -463,7 +463,7 @@ a {
 
 /* FABDEM credit under the buttons */
 .home-credit {
-  margin: 4px 0 0; text-align: center; font-size: 10px; line-height: 1.5; color: var(--muted);
+  margin: 4px 0 0; text-align: center; font-size: 12px; line-height: 1.5; color: var(--muted);
   max-width: 560px; opacity: .85;
   text-shadow: 0 0 4px var(--canvas), 0 0 8px var(--canvas);
 }
@@ -489,7 +489,7 @@ a {
     position: fixed; left: 16px; right: 16px; bottom: 100px; z-index: 20;
   }
   .home-credit {
-    position: fixed; left: 16px; right: 16px; bottom: 10px; z-index: 20; font-size: 9px; margin: 0;
+    position: fixed; left: 16px; right: 16px; bottom: 10px; z-index: 20; font-size: 12px; margin: 0;
   }
   .home-actions { bottom: 42px; }
   .home-action { flex: 1; padding: 11px 12px; font-size: 13px; }
@@ -526,7 +526,7 @@ a {
 
 .app-footer.is-home { margin-top: 0; gap: 4px; }
 .app-footer.is-home .footer-note {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.45;
   max-width: none;
   text-shadow: 0 0 4px var(--canvas), 0 0 8px var(--canvas);
@@ -915,7 +915,7 @@ a {
   background-color: var(--surface);
   border: 1px solid var(--color-border);
   padding: 8px 16px;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   font-family: var(--font-narrow);
@@ -1003,7 +1003,7 @@ a {
 }
 
 .exp-card-theme {
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   font-family: var(--font-narrow);
@@ -1018,7 +1018,7 @@ a {
   margin-left: 8px;
   background-color: var(--surface-2);
   color: var(--text-2);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   border-radius: var(--r-ctl);
 }
