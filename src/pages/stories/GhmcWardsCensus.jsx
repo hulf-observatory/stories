@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import BackArrow from '../../components/ui/BackArrow.jsx';
 import { useEffect } from 'react';
 import useDocumentTitle from '../../lib/useDocumentTitle';
 
@@ -17,7 +18,7 @@ export default function GhmcWardsCensus() {
   return (
     <main className="content-main content-main--lg">
       <div className="content-block">
-        <p className="story-back"><Link to="/">← All stories</Link></p>
+        <p className="story-back"><Link to="/"><BackArrow />All stories</Link></p>
         <h1 className="content-heading">GHMC Ward-Level Census Data, 2011</h1>
 
         <div className="story-prose-text" style={{ marginBottom: 32 }}>
