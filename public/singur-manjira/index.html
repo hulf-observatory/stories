@@ -434,7 +434,7 @@ body.article .m-fig .info.on-chart{position:absolute;right:0;left:auto;z-index:3
   <p>While the figures in this story end in October 2026, the situation continues to change. The Observatory's <a href="https://hyderabad.urbanobservatory.in/live/" target="_blank" rel="noopener">live pages</a> follow it, including:</p>
   <ul class="livelinks">
     <li><a href="https://hyderabad.urbanobservatory.in/live/reservoirs/" target="_blank" rel="noopener">Reservoirs</a>how full each reservoir is, against last year and the average, the inflows, and the water drawn from each source</li>
-    <li><a href="https://hyderabad.urbanobservatory.in/live/tankers/" target="_blank" rel="noopener">Tankers</a>water tanker bookings across the city</li>
+    <li><a href="https://hyderabad.urbanobservatory.in/live/tankers/" target="_blank" rel="noopener">Water tankers</a>tanker bookings across the city</li>
     <li><a href="https://hyderabad.urbanobservatory.in/live/weather/" target="_blank" rel="noopener">Weather and air</a>rain against the IMD normal, station by station</li>
   </ul>
 </section>
@@ -822,7 +822,7 @@ function drawTanks() {
     <div class="grid" style="grid-template-columns:repeat(${cols},1fr)">${city.map((r, i) => item(r, i)).join('')}${other.map((r, i) => item(r, 9 + i, 'Godavari, not in the city total<br>')).join('')}</div>`;
   document.getElementById('ct').textContent = 'City reservoirs today';
   alignByline(); setTimeout(alignByline, 60); document.fonts?.ready.then(alignByline);
-  document.getElementById('cs').innerHTML = `Each square is one reservoir, all drawn the same size · water = share full on ${fmtDay(L.as_of)} · <a href="/live/reservoirs/" style="color:inherit">Reservoirs page</a>, from <a href="https://bms.hyderabadwater.gov.in/wlrreport/showreport1.aspx" style="color:inherit">HMWSSB</a>`;
+  document.getElementById('cs').innerHTML = `Each square is one reservoir, all drawn the same size · water = % of capacity on ${fmtDay(L.as_of)} · <a href="/live/reservoirs/" style="color:inherit">Reservoirs page</a>, from <a href="https://bms.hyderabadwater.gov.in/wlrreport/showreport1.aspx" style="color:inherit">HMWSSB</a>`;
 }
 // Running total of inflow from 1 June in each reservoir, this year against last year, to the same day; the same
 // series as the Inflow block on the Reservoirs page. Each panel has its own scale.
@@ -890,14 +890,14 @@ function drawLiveCards() {
   const column = (value, ref, nowText, refText) => { const top = Math.max(value, ref ?? 0) * 1.05 || 1, q = v => cl(v / top * 100);
     return `<div class="lg"><div class="lg-col box"><span class="lg-fill" style="height:${q(value)}%;background:${BLUE}"></span>${ref != null ? `<span class="lg-fill over" style="height:${q(ref)}%"></span>` : ''}</div>${labels([{ at: q(value), text: nowText, now: 1 }, ...(ref != null ? [{ at: q(ref), text: refText }] : [])])}</div>`; };
   const describe = c => {
-    if (c.id === 'groundwater') { const n = c.now_same_wells ?? c.value, t = c.last_year_same_wells ?? c.last_year, d = n - t; return { href: 'groundwater/', value: num(n), unit: 'm', line: 'Depth to water below ground', compare: `${num(Math.abs(d))} m ${d > 0 ? 'deeper' : 'higher'} than last year`, when: upd(c.as_of), g: well(n, t) }; }
-    if (c.id === 'reservoirs') return { href: 'reservoirs/', value: num(c.value, 0), unit: '%', line: `Full, ${num(c.tmc)} of ${num(c.capacity_tmc, 0)} TMC`, compare: `${Math.round(c.value / c.normal * 100)} % of normal for the date`, when: upd(c.as_of), g: tank({ value: c.value, normal: c.normal, lastYear: c.last_year, max: 100, closed: 1, nowText: `now ${num(c.value, 0)}%`, normalText: `normal ${num(c.normal, 0)}%`, lastYearText: `last year ${num(c.last_year, 0)}%` }) };
-    if (c.id === 'rain') { const r = c.imd_season; return { href: 'weather/#s-rain', value: num(r.actual_mm), unit: 'mm', line: `Rain this season, ${day(r.from)} to ${day(r.date)}`, compare: `${Math.round(r.actual_mm / r.normal_mm * 100)} % of normal`, g: tank({ value: r.actual_mm, normal: r.normal_mm, nowText: `now ${num(r.actual_mm)}`, normalText: `normal ${num(r.normal_mm, 0)}` }) }; }
-    const ly = c.month.replace(/^\d{4}/, y => y - 1); return { href: 'tankers/', value: num(c.value, 0), unit: '', line: `Tanker bookings, ${mon(c.month)}`, compare: c.last_year ? `${num(c.value / c.last_year, 1)}× ${mon(ly)}` : null, g: column(c.value, c.last_year, `${mon(c.month)} ${compact(c.value)}`, c.last_year ? `${mon(ly)} ${compact(c.last_year)}` : '') };
+    if (c.id === 'groundwater') { const n = c.now_same_wells ?? c.value, t = c.last_year_same_wells ?? c.last_year, d = n - t; return { href: 'groundwater/', value: num(n), unit: 'm', line: 'Depth to water level, below ground level', compare: `${num(Math.abs(d))} m ${d > 0 ? 'fall' : 'rise'} on last year`, when: upd(c.as_of), g: well(n, t) }; }
+    if (c.id === 'reservoirs') return { href: 'reservoirs/', value: num(c.value, 1), unit: '%', line: `Of capacity: ${num(c.tmc)} of ${num(c.capacity_tmc, 0)} TMC`, compare: `${Math.round(c.value / c.normal * 100)} % of normal for the date`, when: upd(c.as_of), g: tank({ value: c.value, normal: c.normal, lastYear: c.last_year, max: 100, closed: 1, nowText: `now ${num(c.value, 1)}%`, normalText: `normal ${num(c.normal, 0)}%`, lastYearText: `last year ${num(c.last_year, 0)}%` }) };
+    if (c.id === 'rain') { const r = c.imd_season; return { title: 'Seasonal rainfall', href: 'weather/#s-rain', value: num(r.actual_mm), unit: 'mm', line: `HMDA, ${day(r.from)} to ${day(r.date)}`, compare: `${Math.round(r.actual_mm / r.normal_mm * 100)} % of normal`, g: tank({ value: r.actual_mm, normal: r.normal_mm, nowText: `now ${num(r.actual_mm)}`, normalText: `normal ${num(r.normal_mm, r.normal_mm < 10 ? 1 : 0)}` }) }; }
+    const ly = c.month.replace(/^\d{4}/, y => y - 1); return { title: 'Water tankers', href: 'tankers/', value: compact(c.value).split(' ')[0], unit: compact(c.value).split(' ')[1] || '', line: `Bookings, ${mon(c.month)}`, compare: c.last_year ? `${num(c.value / c.last_year, 1)}× ${mon(ly)}` : null, g: column(c.value, c.last_year, compact(c.value), c.last_year ? `${mon(ly)} ${compact(c.last_year)}` : '') };
   };
   const cards = ['groundwater', 'reservoirs', 'rain', 'tankers'].map(id => D.summary?.cards?.find(c => c.id === id)).filter(Boolean);
   const arrow = '<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  box.innerHTML = cards.length ? `<div class="lc-grid">${cards.map(c => { let d; try { d = describe(c); } catch (err) { console.warn(err); return ''; } return `<a class="lc" href="${LIVE}${d.href}" target="_blank" rel="noopener"><div class="lc-text"><h3>${c.title}</h3><div class="lc-value">${d.value}${d.unit ? `<span>${d.unit}</span>` : ''}</div><p>${d.line}</p>${d.compare ? `<p class="lc-compare">${d.compare}</p>` : ''}${d.when ? `<p class="lc-when">${d.when}</p>` : ''}<span class="lc-open">Explore ${arrow}</span></div><div class="lc-g">${d.g}</div></a>`; }).join('')}</div>`
+  box.innerHTML = cards.length ? `<div class="lc-grid">${cards.map(c => { let d; try { d = describe(c); } catch (err) { console.warn(err); return ''; } return `<a class="lc" href="${LIVE}${d.href}" target="_blank" rel="noopener"><div class="lc-text"><h3>${d.title || c.title}</h3><div class="lc-value">${d.value}${d.unit ? `<span>${d.unit}</span>` : ''}</div><p>${d.line}</p>${d.compare ? `<p class="lc-compare">${d.compare}</p>` : ''}${d.when ? `<p class="lc-when">${d.when}</p>` : ''}<span class="lc-open">Open ${arrow}</span></div><div class="lc-g">${d.g}</div></a>`; }).join('')}</div>`
     : `<p class="lc-none">The live numbers could not be loaded. <a href="${LIVE}" target="_blank" rel="noopener">Open the live pages</a>.</p>`;
   document.getElementById('ct').textContent = 'The latest on the Observatory\'s live pages';
   alignByline(); setTimeout(alignByline, 60); document.fonts?.ready.then(alignByline);
@@ -937,8 +937,8 @@ function drawPct() {
   // labels sit either side of their lines so the close dates do not collide; the lines stop short of the year labels
   EV.forEach(([d, n, a, up = 0]) => g += [[T0P - 10 - up, T0P + PH], [T0P + PH + GAP, T0P + 2 * PH + GAP]].map(([y1, y2]) => `<line x1="${x(d)}" x2="${x(d)}" y1="${y1}" y2="${y2}" stroke="#CE261E" stroke-opacity=".7" stroke-dasharray="2 3"/>`).join('') + `<text x="${x(d) + (a === 'end' ? -5 : 5)}" y="${T0P - 14 - up}" text-anchor="${a || 'start'}" font-size="12" fill="#CE261E">${n}</text>`);
   document.getElementById('vchart').innerHTML = g;
-  document.getElementById('ct').textContent = 'Singur and Manjira, % full, January 2024 – October 2026';
-  document.getElementById('cs').innerHTML = `Share of full storage each day · to ${fmtDay(end)} · <a href="https://bms.hyderabadwater.gov.in/wlrreport/showreport1.aspx" style="color:inherit">HMWSSB</a>`;
+  document.getElementById('ct').textContent = 'Singur and Manjira, % of capacity, January 2024 – October 2026';
+  document.getElementById('cs').innerHTML = `Storage each day, % of capacity · to ${fmtDay(end)} · <a href="https://bms.hyderabadwater.gov.in/wlrreport/showreport1.aspx" style="color:inherit">HMWSSB</a>`;
 }
 // The reports themselves: the top of each one (masthead and headline only), its source and date, linked to the original
 function drawClips() {
@@ -983,7 +983,7 @@ function drawRain() {
   });
   document.getElementById('vchart').innerHTML = g;
   document.getElementById('ct').textContent = 'Rain in Hyderabad each month in 2026, against the normal';
-  document.getElementById('cs').innerHTML = `Rain each month in 2026, mm · bars: the city's TGDPS rain gauges, to ${fmtDay(R.last)} · dashed: IMD normal, Begumpet 1991–2020 · hatched: the shortfall · <a href="https://hyderabad.urbanobservatory.in/live/weather/" style="color:inherit">Weather page</a>`;
+  document.getElementById('cs').innerHTML = `Rain each month in 2026, mm · bars: the city's TGDPS stations, to ${fmtDay(R.last)} · dashed: IMD normal, Begumpet 1991–2020 · hatched: below normal · <a href="https://hyderabad.urbanobservatory.in/live/weather/" style="color:inherit">Weather page</a>`;
 }
 function showView(v) {
   const [kind, mode] = v.split(':');
@@ -1038,7 +1038,7 @@ const U = {
 };
 // Sources are numbered [1], [2]… in reading order; L() leaves a token that buildCards() numbers.
 const L = (...p) => '\u27e6' + p.map(([t, k]) => U[k] + '|' + t).join('\u2016') + '\u27e7';
-const REF_NAMES = { wx: 'Hyderabad Urban Observatory, Weather page: TGDPS rain gauges, IMD Begumpet normals 1991–2020', hmwssb: 'HMWSSB, daily reservoir levels', src: 'HMWSSB, sources of water supply', cwc: 'Central Water Commission, sedimentation assessment of Singur reservoir', compendium: 'Central Water Commission, compendium of dams', sdso: 'Telangana State Dam Safety Organisation, inspection report 2022-23', ogd: 'Open Data Telangana, HMWSSB tanker bookings', cwc0219: 'Central Water Commission, reservoir bulletin', go885: 'Government of Telangana, GO Rt 885', go780: 'Government of Telangana, GO Rt 780', go315: 'Government of Telangana, GO Rt 315' };
+const REF_NAMES = { wx: 'Hyderabad Urban Observatory, Weather page: TGDPS stations, IMD Begumpet normals 1991–2020', hmwssb: 'HMWSSB, daily reservoir levels', src: 'HMWSSB, sources of water supply', cwc: 'Central Water Commission, sedimentation assessment of Singur reservoir', compendium: 'Central Water Commission, compendium of dams', sdso: 'Telangana State Dam Safety Organisation, inspection report 2022-23', ogd: 'Open Data Telangana, HMWSSB tanker bookings', cwc0219: 'Central Water Commission, reservoir bulletin', go885: 'Government of Telangana, GO Rt 885', go780: 'Government of Telangana, GO Rt 780', go315: 'Government of Telangana, GO Rt 315' };
 function numberRefs(html, refs, card) {
   const keyOf = Object.fromEntries(Object.entries(U).map(([k, u]) => [u, k])), seen = {};
   return html.replace(/ ?\u27e6(.*?)\u27e7/g, (_, inner) => '<span class="ref">[' + inner.split('\u2016').map(x => {
